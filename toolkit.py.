@@ -1,0 +1,84 @@
+
+# Personal Mini-Toolkit
+
+tasks = []
+
+print("Welcome to My Personal Mini-Toolkit!")
+
+while True:
+    print("\n===== MAIN MENU =====")
+    print("1. Simple Calculator")
+    print("2. To-Do List")
+    print("3. Number Checker")
+    print("4. Quit")
+
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        # Simple calculator
+        num1 = float(input("Enter first number: "))
+        operator = input("Enter operator (+, -, *, /): ")
+        num2 = float(input("Enter second number: "))
+
+        if operator == "+":
+            result = num1 + num2
+        elif operator == "-":
+            result = num1 - num2
+        elif operator == "*":
+            result = num1 * num2
+        elif operator == "/":
+            if num2 != 0:
+                result = num1 / num2
+            else:
+                print("Cannot divide by zero!")
+                continue
+        else:
+            print("Invalid operator!")
+            continue
+
+        print(f"Result: {result}")
+
+    elif choice == "2":
+        # To-do list
+        while True:
+            print("\n1. Add task")
+            print("2. View tasks")
+            print("3. Back to menu")
+
+            task_choice = input("Choose: ")
+
+            if task_choice == "1":
+                task = input("Enter your task: ")
+                tasks.append(task)
+                print(f"Task '{task}' added!")
+
+            elif task_choice == "2":
+                if len(tasks) == 0:
+                    print("Your task list is empty.")
+                else:
+                    for task in tasks:
+                        print(f"- {task}")
+
+            elif task_choice == "3":
+                break
+
+            else:
+                print("Invalid choice. Try again.")
+
+    elif choice == "3":
+        # Number checker
+        number = float(input("Enter a number: "))
+
+        if number > 0:
+            print(f"{number} is positive.")
+        elif number < 0:
+            print(f"{number} is negative.")
+        else:
+            print("The number is zero.")
+
+    elif choice == "4":
+        print("Thank you for using my toolkit. Goodbye!")
+        break
+
+    else:
+        print("Invalid choice. Please choose 1, 2, 3 or 4.")
